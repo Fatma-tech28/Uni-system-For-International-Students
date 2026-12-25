@@ -1,480 +1,351 @@
-# International Students University System
+# UML diagrams report
 
-## Overview
+This report covers eight diagrams used to describe software systems. Each section gives the purpose of the diagram, its main elements, its notation, and a small Mermaid example. All eight examples describe the same imaginary system, an online library where members search for books, borrow them, and return them. Using one system throughout makes it easier to see what each diagram shows that the others do not.
 
-A website that lets international (foreign) students complete their university services online, while Student Affairs staff manage student data, fees, and documents.
+Two of the eight are not formal UML diagram types. The context diagram comes from structured analysis and the C4 model, and "dependency diagram" is a common name for a package or component diagram that shows only dependencies. Both are used alongside UML, so they are included here.
 
-## System Flow
+## 1. Context diagram
 
-1. Students come to the faculty to register.
-2. Student data is uploaded on the system (by the staff).
-3. Students sign in on the system.
-4. The website shows buttons for the different services the student can use.
-5. Students choose the service.
-6. The system shows the service.
-7. The student prints the paper.
-8. The student signs the papers.
-9. The student uploads the signed papers (payment receipt) to the system.
+### Purpose
 
-## Services
+A context diagram shows the whole system as a single box and the outside parties it talks to. It answers one question: where does the system end and what does it exchange with the world? It is usually the first diagram drawn, and non-technical stakeholders can read it.
 
-1. Medical Examination
-2. Enrollment Fees
-3. Book Fees
-4. Residency Fees
-5. Additional Fees that should be paid
-6. Notification for any meeting with the staff (via Email)
+### Main elements
 
-## Users
+The system sits in the center and is not broken down. Around it are external entities: people, other systems, and devices. Arrows between them carry the data or requests that move across the system boundary.
 
-- Foreign Students
-- Student Affairs
+### Notation
 
-## User Stories
+| Symbol | Meaning |
+| :--- | :--- |
+| Circle or box in the center | The system under study |
+| Rectangle at the edge | An external entity (user, external system) |
+| Labeled arrow | A data flow, with the label naming the data and the arrowhead showing direction |
 
-### Foreign Student
-
-**User Story 1**
-As a `<Student>`
-I want to `<sign in on the system with my account>`
-So that `<I can securely access my own services>`
-
-**User Story 2**
-As a `<Student>`
-I want to `<see buttons for all the available services after signing in>`
-So that `<I can easily choose the service I need>`
-
-**User Story 3**
-As a `<Student>`
-I want to `<choose the Medical Examination service and view its details>`
-So that `<I know what is required and can complete it>`
-
-**User Story 4**
-As a `<Student>`
-I want to `<view and print the Enrollment Fees paper>`
-So that `<I can pay the fees and sign the paper>`
-
-**User Story 5**
-As a `<Student>`
-I want to `<view and print the Book Fees paper>`
-So that `<I can pay for my books on time>`
-
-**User Story 6**
-As a `<Student>`
-I want to `<view and print the Residency Fees paper>`
-So that `<I can keep my residency status valid>`
-
-**User Story 7**
-As a `<Student>`
-I want to `<see any additional fees that should be paid>`
-So that `<I don't miss any payment>`
-
-**User Story 8**
-As a `<Student>`
-I want to `<upload the signed papers (payment receipt) to the system>`
-So that `<the faculty can confirm that I completed the service>`
-
-**User Story 9**
-As a `<Student>`
-I want to `<receive an email notification about any meeting with the staff>`
-So that `<I don't miss important appointments>`
-
-**User Story 10**
-As a `<Student>`
-I want to `<see the status of each service (pending, completed, rejected)>`
-So that `<I know what I still need to do>`
-
-### Student Affairs (Staff)
-
-**User Story 11**
-As a `<Staff member>`
-I want to `<upload the student's data to the system after the student registers at the faculty>`
-So that `<the student can sign in and use the services>`
-
-**User Story 12**
-As a `<Staff member>`
-I want to `<edit or update a student's data>`
-So that `<the information stays correct>`
-
-**User Story 13**
-As a `<Staff member>`
-I want to `<add additional fees to a specific student>`
-So that `<the student is informed and can pay them>`
-
-**User Story 14**
-As a `<Staff member>`
-I want to `<review the signed papers and receipts uploaded by students>`
-So that `<I can verify and approve the payments>`
-
-**User Story 15**
-As a `<Staff member>`
-I want to `<schedule a meeting and send an email notification to the student>`
-So that `<the student is informed automatically>`
-
-**User Story 16**
-As a `<Staff member>`
-I want to `<search for students and track the status of their services>`
-So that `<I can follow up with students who haven't completed their services>`
-
-## Functional Requirements
-
-### Authentication and Account Management
-
-- **FR1:** The system shall allow Student Affairs staff to upload and register student data.
-- **FR2:** The system shall allow registered students to sign in with a username and password.
-- **FR3:** The system shall allow students to reset their password.
-- **FR4:** The system shall restrict each user to the features of their role (Student or Student Affairs).
-
-### Services
-
-- **FR5:** The system shall display a button for each available service after the student signs in.
-- **FR6:** The system shall show the details of the selected service (Medical Examination, Enrollment Fees, Book Fees, Residency Fees, Additional Fees).
-- **FR7:** The system shall generate a printable version of each service form or payment paper.
-- **FR8:** The system shall allow students to upload the signed papers or payment receipt (PDF or image).
-- **FR9:** The system shall track and display each service's status (Not started, Pending review, Completed, Rejected).
-
-### Staff Functions
-
-- **FR10:** The system shall allow staff to add, edit, and search student records.
-- **FR11:** The system shall allow staff to add additional fees to a student's account.
-- **FR12:** The system shall allow staff to view, approve, or reject uploaded documents and receipts.
-- **FR13:** The system shall allow staff to schedule meetings with students.
-
-### Notifications
-
-- **FR14:** The system shall send an email notification to the student for any meeting with the staff.
-- **FR15:** The system shall notify the student when new additional fees are added or when an uploaded document is approved or rejected.
-
-### Language and Reporting
-
-- **FR16:** The system shall support English (and optionally Arabic) for the interface.
-- **FR17:** The system shall allow staff to generate reports of paid and unpaid fees per student.
-
-## Non-Functional Requirements
-
-| Category | Requirement |
-|----------|-------------|
-| **Security** | Passwords must be stored encrypted (hashed). All data is transferred over HTTPS. Role-based access control must be enforced. Sessions expire after inactivity. |
-| **Privacy** | Students' personal data (passport, medical, payment) must be accessible only to the student and authorized staff. |
-| **Availability** | The system should be available 99% of the time, especially during registration periods. |
-| **Usability** | The interface must be simple and clear for non-native speakers, with large service buttons and minimal steps. |
-| **Maintainability** | The code should be modular so that new services can be added without changing the whole system. |
-| **Email Delivery** | Email notifications should be sent within 1 minute of the triggering event. |
-
-# International Students University System – Use Case Diagram
-
-## Actors
-
-- **Foreign Student** (primary): signs in, views and prints service papers, uploads signed papers/receipts, tracks status.
-- **Student Affairs Staff** (primary): manages student data and fees, reviews documents, schedules meetings, generates reports.
-- **Email Service** (secondary): delivers email notifications to students.
-
-## 1. Student Use Cases
+### Example
 
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '17px', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-    Student(["👤 Foreign Student"]):::student
-    Email(["✉️ Email Service"]):::external
+    Member[Member]
+    Librarian[Librarian]
+    Pay[Payment gateway]
+    Mail[Email service]
+    Sys((Library system))
 
-    subgraph SYS["International Students University System"]
-        direction LR
-
-        UC1(["Sign In"]):::shared
-        UC2(["Reset Password"]):::studentUC
-        UC3(["View Available Services"]):::studentUC
-
-        subgraph SERV["Services"]
-            direction TB
-            UC4(["Medical Examination"]):::studentUC
-            UC5(["Enrollment Fees"]):::studentUC
-            UC6(["Book Fees"]):::studentUC
-            UC7(["Residency Fees"]):::studentUC
-            UC8(["Additional Fees"]):::studentUC
-        end
-
-        UC9(["Print Service Paper"]):::studentUC
-        UC10(["Upload Signed Paper / Receipt"]):::studentUC
-        UC11(["View Service Status"]):::studentUC
-        UC12(["Receive Email Notification"]):::studentUC
-    end
-
-    %% Associations
-    Student --- UC1
-    Student --- UC2
-    Student --- UC3
-    Student --- UC10
-    Student --- UC11
-    Student --- UC12
-    UC12 --- Email
-
-    %% Include / extend
-    UC3 -.->|"<b>«include»</b>"| UC1
-    UC2 -.->|"<b>«extend»</b>"| UC1
-    UC4 -.->|"<b>«extend»</b>"| UC3
-    UC5 -.->|"<b>«extend»</b>"| UC3
-    UC6 -.->|"<b>«extend»</b>"| UC3
-    UC7 -.->|"<b>«extend»</b>"| UC3
-    UC8 -.->|"<b>«extend»</b>"| UC3
-    UC9 -.->|"<b>«extend»</b>"| UC5
-    UC9 -.->|"<b>«extend»</b>"| UC6
-    UC9 -.->|"<b>«extend»</b>"| UC7
-
-    classDef student fill:#1d4ed8,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
-    classDef external fill:#ea580c,stroke:#9a3412,color:#ffffff,stroke-width:2px
-    classDef studentUC fill:#eff6ff,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
-    classDef shared fill:#f1f5f9,stroke:#475569,color:#0f172a,stroke-width:1.5px
-
-    style SYS fill:#f8fafc,stroke:#94a3b8,stroke-width:2px,stroke-dasharray:6 4
-    style SERV fill:#dbeafe,stroke:#60a5fa,stroke-dasharray:3 3
+    Member -->|search, borrow, return| Sys
+    Sys -->|due-date notices| Member
+    Librarian -->|catalog updates| Sys
+    Sys -->|fine payment request| Pay
+    Pay -->|payment result| Sys
+    Sys -->|reminder emails| Mail
 ```
 
-## 2. Staff Use Cases
+## 2. Component diagram
+
+### Purpose
+
+A component diagram shows the system as a set of replaceable parts and how they connect. It is used to plan the high-level architecture, to decide which team owns what, and to check that parts can be built and deployed separately.
+
+### Main elements
+
+A component is a modular unit that hides its internals behind interfaces. A provided interface lists what the component offers. A required interface lists what it needs from others. Connectors join a required interface to a provided one. Ports and sub-components can be added when more detail is needed.
+
+### Notation
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Rectangle with the stereotype `«component»` or a small component icon | A component |
+| Circle on a stick (lollipop) | Provided interface |
+| Half circle (socket) | Required interface |
+| Lollipop fitted into a socket | A connector between two components |
+| Small square on the border | A port |
+
+Mermaid has no dedicated component syntax, so the example below uses a flowchart. The edge labels name the interfaces that the lollipop and socket symbols would show.
+
+### Example
 
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '17px', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-    Staff(["👤 Student Affairs Staff"]):::staff
-    Email(["✉️ Email Service"]):::external
-
-    subgraph SYS["International Students University System"]
-        direction LR
-
-        UC1(["Sign In"]):::shared
-
-        subgraph STU["Student Records"]
-            direction TB
-            UC13(["Register Student Data"]):::staffUC
-            UC14(["Edit Student Data"]):::staffUC
-            UC15(["Search & Track Students"]):::staffUC
-        end
-
-        subgraph FIN["Fees & Documents"]
-            direction TB
-            UC16(["Add Additional Fees"]):::staffUC
-            UC17(["Review Uploaded Documents"]):::staffUC
-            UC18(["Approve / Reject Document"]):::staffUC
-            UC20(["Generate Fees Reports"]):::staffUC
-        end
-
-        UC19(["Schedule Meeting"]):::staffUC
-        UC21(["Send Email Notification"]):::shared
+    subgraph Client
+        UI[Web UI]
     end
+    subgraph Backend
+        API[API gateway]
+        LS[Loan service]
+        CS[Catalog service]
+        NS[Notification service]
+    end
+    DB[(Database)]
 
-    %% Associations
-    Staff --- UC1
-    Staff --- UC13
-    Staff --- UC14
-    Staff --- UC15
-    Staff --- UC16
-    Staff --- UC17
-    Staff --- UC19
-    Staff --- UC20
-    UC21 --- Email
-
-    %% Include
-    UC17 -.->|"<b>«include»</b>"| UC18
-    UC16 -.->|"<b>«include»</b>"| UC21
-    UC18 -.->|"<b>«include»</b>"| UC21
-    UC19 -.->|"<b>«include»</b>"| UC21
-
-    classDef staff fill:#0f766e,stroke:#134e4a,color:#ffffff,stroke-width:2px
-    classDef external fill:#ea580c,stroke:#9a3412,color:#ffffff,stroke-width:2px
-    classDef staffUC fill:#ecfdf5,stroke:#0f766e,color:#0f172a,stroke-width:1.5px
-    classDef shared fill:#f1f5f9,stroke:#475569,color:#0f172a,stroke-width:1.5px
-
-    style SYS fill:#f8fafc,stroke:#94a3b8,stroke-width:2px,stroke-dasharray:6 4
-    style STU fill:#d1fae5,stroke:#34d399,stroke-dasharray:3 3
-    style FIN fill:#d1fae5,stroke:#34d399,stroke-dasharray:3 3
+    UI -->|REST| API
+    API -->|ILoans| LS
+    API -->|ICatalog| CS
+    LS -->|IBookLookup| CS
+    LS -->|INotify| NS
+    CS --> DB
+    LS --> DB
 ```
-## 3. UML class diagram
+
+## 3. Class diagram
+
+### Purpose
+
+A class diagram describes the static structure of a system: which classes exist, what data and operations they have, and how they relate. It is the main input for writing object-oriented code and for designing database tables.
+
+### Main elements
+
+Classes hold attributes and operations. Relationships connect them, and each end of a relationship can carry a multiplicity such as 1 or 0..*. Abstract classes and interfaces mark places where behavior is shared or left open.
+
+### Notation
+
+A class is a box with three compartments: name, attributes, operations. Visibility prefixes are `+` public, `-` private, `#` protected, and `~` package.
+
+| Line | Relationship |
+| :--- | :--- |
+| Plain line or open arrow | Association |
+| Hollow diamond at the whole | Aggregation (parts can exist alone) |
+| Filled diamond at the whole | Composition (parts die with the whole) |
+| Hollow triangle, solid line | Inheritance |
+| Hollow triangle, dashed line | Realization of an interface |
+| Dashed open arrow | Dependency |
+
+### Example
+
 ```mermaid
----
-config:
-  class:
-    hideEmptyMembersBox: true
-  theme: base
-  look: handDrawn
-  fontFamily: '''Merriweather Variable'', serif'
-  themeVariables:
-    fontFamily: '''Merriweather Variable'', serif'
----
 classDiagram
-direction TB
-    class Role {
-        STUDENT
-        ADMIN
-        ADVISOR
-    }
-
-    class ApplicationStatus {
-        PENDING
-        ACCEPTED
-        REJECTED
-    }
-
-    class PaymentStatus {
-        PENDING
-        PAID
-        FAILED
-    }
-
     class User {
-        +int id
-        +String fullName
-        +String email
-        -String passwordHash
-        +Role role
-        +String phone
-        +Date createdAt
-        +Date updatedAt
-        +login() : boolean
-        +updateProfile() : void
+        <<abstract>>
+        -int id
+        -String name
+        +login() bool
+    }
+    class Member {
+        +borrow(Book book) Loan
+    }
+    class Librarian {
+        +addBook(Book book) void
+    }
+    class Book {
+        -String isbn
+        -String title
+        +isAvailable() bool
+    }
+    class Loan {
+        -Date dueDate
+        +close() void
     }
 
-    class Student {
-        +String nationality
-        -String passportNumber
-        +Date dateOfBirth
-        +EnrollmentStatus status
-        +applyToProgram(Program) : Application
-        +enrollInCourse(Course) : Enrollment
-        +makePayment(amount) : Payment
-    }
-
-    class Advisor {
-        +String department
-        +String office
-        +reviewApplication(Application) : void
-        +assignHousing(Student, Housing) : HousingAssignment
-    }
-
-    class University {
-        +int id
-        +String name
-        +String country
-        +String city
-        +String website
-        +getPrograms() : Program[]
-    }
-
-    class Program {
-        +int id
-        +String name
-        +DegreeLevel degreeLevel
-        +int durationYears
-        +String language
-        +getAvailableCourses() : Course[]
-    }
-
-    class Course {
-        +int id
-        +String code
-        +String title
-        +int credits
-        +generateSyllabus() : Document
-    }
-
-    class Enrollment {
-        +int id
-        +String semester
-        +String grade
-        +updateGrade(String) : void
-    }
-
-    class Application {
-        +int id
-        +ApplicationStatus status
-        +String intakeSemester
-        +Date submittedAt
-        +updateStatus(ApplicationStatus) : void
-        +attachDocument(Document) : void
-    }
-
-    class Document {
-        +int id
-        +DocumentType type
-        +String fileUrl
-        +Date uploadedAt
-        +verifyAuthenticity() : boolean
-    }
-
-    class Visa {
-        +int id
-        +String visaType
-        +Date issueDate
-        +Date expiryDate
-        +VisaStatus status
-        +checkValidity() : boolean
-    }
-
-    class Housing {
-        +int id
-        +String name
-        +String address
-        +Decimal monthlyRent
-        +int capacity
-        +checkAvailability() : boolean
-    }
-
-    class HousingAssignment {
-        +int id
-        +Date startDate
-        +Date endDate
-        +terminateContract() : void
-    }
-
-    class Payment {
-        +int id
-        +Decimal amount
-        +PaymentPurpose purpose
-        +PaymentStatus status
-        +Date paidAt
-        +processTransaction() : boolean
-        +generateReceipt() : Document
-    }
-
-    class Notification {
-        +int id
-        +String message
-        +boolean isRead
-        +Date createdAt
-        +markAsRead() : void
-    }
-
-    <<enumeration>> Role
-    <<enumeration>> ApplicationStatus
-    <<enumeration>> PaymentStatus
-    <<Abstract>> User
-
-    User <-- Student
-    User <-- Advisor
-    University "1" -- "*" Program : offers
-    Program "1" --> "*" Course : includes
-    Student "1" --> "*" Enrollment : has
-    Course "1" --> "*" Enrollment : contains
-    Student "1" --> "*" Application : submits
-    Program "1" --> "*" Application : receives
-    Advisor "1" --> "*" Application : manages
-    Student "1" --> "*" Document : owns
-    Application "1" --> "*" Document : requires
-    Student "1" --> "1..*" Visa : holds
-    University "1" --|> "*" Housing : provides
-    Student "1" -- "*" HousingAssignment : receives
-    Housing "1" -- "*" HousingAssignment : booked_via
-    Student "1" -- "*" Payment : makes
-    User "1" -- "*" Notification : receives
-
-    class Student:::Aqua
-    class University:::Sky
-    class Program:::Pine
-    class Course:::Aqua
-    class HousingAssignment:::Ash
-    class Payment:::Rose
-
-    classDef Aqua :,stroke-width:1px,stroke-dasharray:none,stroke:#46EDC8,fill:#DEFFF8,color:#378E7A,stroke-width:1px,stroke-dasharray:none,stroke:#46EDC8,fill:#DEFFF8,color:#378E7A
-    classDef Rose :,stroke-width:1px,stroke-dasharray:none,stroke:#FF5978,fill:#FFDFE5,color:#8E2236
-    classDef Sky :,stroke-width:1px,stroke-dasharray:none,stroke:#374D7C,fill:#E2EBFF,color:#374D7C
-    classDef Pine :,stroke-width:1px,stroke-dasharray:none,stroke:#254336,fill:#27654A,color:#FFFFFF
-    classDef Ash :,stroke-width:1px,stroke-dasharray:none,stroke:#999999,fill:#EEEEEE,color:#000000
+    User <|-- Member
+    User <|-- Librarian
+    Member "1" --> "0..*" Loan : makes
+    Loan "*" --> "1" Book : covers
 ```
+
+## 4. Sequence diagram
+
+### Purpose
+
+A sequence diagram shows how objects or components exchange messages over time for one scenario, such as a single borrow request. It is useful for checking the order of calls, finding missing responses, and agreeing on an API before coding.
+
+### Main elements
+
+Participants are laid out left to right. Each has a lifeline running down the page. Messages are arrows between lifelines, read from top to bottom. Combined fragments wrap messages that happen conditionally or repeatedly.
+
+### Notation
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Box or stick figure at the top | A participant or actor |
+| Dashed vertical line | Lifeline |
+| Thin rectangle on a lifeline | Activation, the period when the participant is working |
+| Solid arrow with filled head | Synchronous call |
+| Solid arrow with open head | Asynchronous message |
+| Dashed arrow | Return message |
+| Frame labeled `alt`, `opt`, `loop`, or `par` | Combined fragment: alternatives, optional, repeat, parallel |
+
+### Example
+
+```mermaid
+sequenceDiagram
+    actor M as Member
+    participant UI as Web UI
+    participant LS as Loan service
+    participant DB as Database
+
+    M->>UI: Press Borrow
+    UI->>LS: borrow(bookId)
+    LS->>DB: check availability
+    DB-->>LS: available or not
+    alt book is available
+        LS->>DB: create loan
+        LS-->>UI: loan confirmed
+        UI-->>M: show due date
+    else book is taken
+        LS-->>UI: rejected
+        UI-->>M: offer reservation
+    end
+```
+
+## 5. Activity diagram
+
+### Purpose
+
+An activity diagram models a workflow: the steps of a process, the decisions in it, and the steps that can run in parallel. It is used for business processes, algorithms, and use case flows. Unlike a sequence diagram, it does not care which object performs each step unless swimlanes are added.
+
+### Main elements
+
+Actions are the steps. Control flow arrows connect them. Decision and merge nodes handle branching. Fork and join bars start and end parallel paths. Swimlanes assign steps to people or systems.
+
+### Notation
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Filled black circle | Initial node |
+| Circle with a dot inside | Final node |
+| Rounded rectangle | Action |
+| Diamond | Decision (several outgoing guards) or merge |
+| Thick horizontal or vertical bar | Fork (split) or join (synchronize) |
+| Arrow | Control flow |
+
+### Example
+
+```mermaid
+flowchart TD
+    Start([Start]) --> Search[Search for a book]
+    Search --> Avail{Book available?}
+    Avail -->|yes| Borrow[Borrow the book]
+    Avail -->|no| Reserve[Place a reservation]
+    Reserve --> Wait[Wait for notification]
+    Wait --> Borrow
+    Borrow --> Read[Read the book]
+    Read --> Return[Return the book]
+    Return --> End([End])
+```
+
+## 6. State diagram
+
+### Purpose
+
+A state diagram (also called a state machine diagram) describes the states one object can be in and the events that move it from one state to another. It suits objects whose behavior depends on their history, such as orders, documents, connections, or library copies.
+
+### Main elements
+
+States, transitions, an initial state, and optional final states. A transition can carry an event, a guard condition, and an action. A state can contain nested states, and can list entry, exit, and do actions.
+
+### Notation
+
+A transition label is written `event [guard] / action`.
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Filled black circle | Initial state |
+| Rounded rectangle | A state |
+| Arrow with a label | A transition |
+| Circle with a dot inside | Final state |
+| Rounded rectangle containing others | Composite state |
+
+### Example
+
+```mermaid
+stateDiagram-v2
+    [*] --> Available
+    Available --> Borrowed : borrow
+    Borrowed --> Available : return
+    Borrowed --> Overdue : due date passes
+    Overdue --> Available : return and pay fine
+    Overdue --> Lost : 90 days without return
+    Lost --> [*]
+```
+
+## 7. Use case diagram
+
+### Purpose
+
+A use case diagram lists what a system does from the point of view of the people and systems that use it. It is drawn early, during requirements work, and is meant to be understood by customers as well as developers. It shows what the system offers, not how it does it.
+
+### Main elements
+
+Actors are roles outside the system. Use cases are goals the system helps an actor reach. The system boundary is a rectangle around the use cases. Associations link actors to the use cases they take part in.
+
+### Notation
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Stick figure | Actor |
+| Oval | Use case |
+| Rectangle around ovals | System boundary |
+| Solid line | Association between actor and use case |
+| Dashed arrow labeled `«include»` | The base use case always runs the included one |
+| Dashed arrow labeled `«extend»` | The extending use case adds behavior only under some condition |
+| Hollow triangle arrow | Generalization between actors or between use cases |
+
+Mermaid has no use case syntax, so the example draws actors as rectangles and use cases as ovals.
+
+### Example
+
+```mermaid
+flowchart LR
+    Member[Member]
+    Librarian[Librarian]
+
+    subgraph Library system
+        UC1([Search books])
+        UC2([Borrow book])
+        UC3([Return book])
+        UC4([Manage catalog])
+        UC5([Pay fine])
+        UC6([Check availability])
+    end
+
+    Member --- UC1
+    Member --- UC2
+    Member --- UC3
+    Member --- UC5
+    Librarian --- UC4
+    Librarian --- UC3
+    UC2 -.->|include| UC6
+    UC5 -.->|extend| UC3
+```
+
+## 8. Dependency diagram
+
+### Purpose
+
+A dependency diagram shows which parts of a system rely on which others, so that the effect of a change can be predicted. If package A depends on package B, a change in B may break A. The diagram is used to keep layers clean, spot circular dependencies, and plan build order.
+
+### Main elements
+
+The nodes are packages, modules, or components. The edges are dependencies, pointing from the client (the part that needs something) to the supplier (the part that provides it). Good designs have arrows that run in one direction, usually from the interface layer down toward the domain model.
+
+### Notation
+
+| Symbol | Meaning |
+| :--- | :--- |
+| Folder-shaped box | Package |
+| Dashed arrow with open head | Dependency, drawn from client to supplier |
+| Stereotype such as `«use»`, `«import»`, `«access»` | The kind of dependency |
+
+### Example
+
+```mermaid
+flowchart TD
+    ui[presentation] -.->|uses| svc[services]
+    svc -.->|uses| dom[domain model]
+    svc -.->|uses| repo[repositories]
+    svc -.->|uses| mail[email client]
+    repo -.->|uses| dom
+    repo -.->|uses| drv[database driver]
+```
+
+## Choosing a diagram
+
+| Question | Diagram |
+| :--- | :--- |
+| What is in and out of scope? | Context |
+| What are the deployable parts? | Component |
+| What data and classes exist? | Class |
+| In what order do they talk? | Sequence |
+| What are the steps and decisions in a process? | Activity |
+| What life cycle does one object follow? | State |
+| What can each user do? | Use case |
+| What breaks if this part changes? | Dependency |
